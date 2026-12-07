@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Preparedness - Mock Up Site</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="site">
+         <!-- Header with logo, search bar, navigation -->
+        <div class="site-header">
+            <div class="logo-box">
+                <img src="images/philomathlogo.png" alt="City of Philomath logo" class="logo-image">
+            </div>
+            <div class="header-right">
+                <div class="top-row">
+                    <!-- Search bar -->
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search sections...">
+                        <button onclick="searchSections()">&#128269;</button>
+                    </div>
+                </div>
+                <!-- Navigation bar -->
+                <div class="main-nav">
+                    <a href="#">Your Government</a>
+                    <a href="#">Your Community</a>
+                    <a href="#">Doing Business</a>
+                    <a href="#">How Do I?</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background Image -->
+        <div class="background-image">
+            <div class="page-container">
+                <!-- Left column with section header and sidebar navigation -->
+                <div class="column-left">
+                    <h2 class="section-header">Emergency Management</h2>
+                    <div class="sidebar">
+                        <button id="btn-general" class="sidebar-btn" onclick="showSection('general')">General Preparation Plans</button>
+                        <button id="btn-contacts" class="sidebar-btn" onclick="showSection('types')">Types of Emergencies</button>
+                        <button id="btn-lowcost" class="sidebar-btn" onclick="showSection('lowcost')">Low Cost Preparedness</button>
+                        <button id="btn-info" class="sidebar-btn" onclick="showSection('info')">Request More Information</button>
+                        <p id="no-results" class="hidden">No matching sections.</p>
+                    </div>
+                </div>
+
+                <!-- Center column with page header and main content -->
+                <div class="column-main">
+                    <h1>Emergency Preparedness</h1>
+                    <p class="mock-label">MOCK UP SITE</p>
+
+                    <h2 id="section-title"></h2>
+                    <p id="section-intro"></p>
+                    <ul id="section-list"></ul>
+
+                    <!-- Panel 1: Types of Emergencies (I have read this) -->
+                    <div id="types-panel" class="panel hidden">
+                        <label for="type-filter">Show</label>
+                        <select id="type-filter" onchange="filterDisasters()">
+                            <option value="All">All emergencies</option>
+                            <option value="Natural">Natural disasters</option>
+                            <option value="Man-made">Man-made disasters</option>
+                        </select>
+
+                        <div class="disaster-card">
+                            <span id="disaster-category" class="badge"></span>
+                            <h3 id="disaster-name"></h3>
+                            <p id="disaster-summary"></p>
+                            <ul id="disaster-steps"></ul>
+                            <label class="check-label"><input type="checkbox" id="read-check"> I have read this one</label>
+                        </div>
+
+                        <div class="page-nav">
+                            <button id="prev-btn" class="btn-action" onclick="changeDisaster(-1)">Previous</button>
+                            <span id="page-indicator"></span>
+                            <button id="next-btn" class="btn-action" onclick="changeDisaster(1)">Next</button>
+                        </div>
+                        <p id="read-progress"></p>
+                    </div>
+
+                    <!-- Panel 2: Low-Cost Preparedness (Checklist) -->
+                    <div id="checklist-panel" class="panel hidden">
+                        <label class="check-label"><input type="checkbox" class="check-item"> One gallon of water per person per day</label>
+                        <label class="check-label"><input type="checkbox" class="check-item"> Three days of canned or dry food</label>
+                        <label class="check-label"><input type="checkbox" class="check-item"> Flashlight and extra batteries</label>
+                        <label class="check-label"><input type="checkbox" class="check-item"> Basic first aid kit</label>
+                        <label class="check-label"><input type="checkbox" class="check-item"> Battery or hand-crank radio</label>
+                        <label class="check-label"><input type="checkbox" class="check-item"> Copies of important documents</label>
+                        <p id="progress-text" class="progress"></p>
+                    </div>
+
+                    <!-- Panel 3: Request More Information (Form) -->
+                    <div id="form-panel" class="panel hidden">
+                        <label for="req-name">Your name</label>
+                        <input type="text" id="req-name" maxlength="50">
+
+                        <label for="req-household">Number of people in your household</label>
+                        <input type="text" id="req-household" maxlength="2">
+
+                        <label for="req-topic">Topic</label>
+                        <select id="req-topic">
+                            <option value="General preparedness">General preparedness</option>
+                            <option value="Emergency plans">Emergency plans</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="req-message">Message</label>
+                        <textarea id="req-message" rows="4" maxlength="300"></textarea>
+
+                        <button class="btn-action" onclick="submitRequest()">Send Request</button>
+                        <p id="form-message"></p>
+                        <pre id="request-json" class="hidden"></pre>
+                    </div>
+                </div>
+
+                <!-- Right column with contact information and a random safety tip -->
+                <div class="column-right">
+                    <h2 class="subheader">Contact Information</h2>
+                    <ul id="contact-list"></ul>
+
+                    <div class="tip-box">
+                        <h3>Safety Tip</h3>
+                        <p id="tip-text"></p>
+                        <button class="btn-action" onclick="showRandomTip()">New Tip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-footer">
+            <p>Class mock up site. Not an official City of Philomath page. Phone numbers other than 911 are placeholders.</p>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
